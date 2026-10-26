@@ -1,0 +1,81 @@
+# Build / CMake
+build*/
+out*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Dependencies
+*.d
+*.dep
+
+# Object files & libraries
+*.o
+*.obj
+*.slo
+*.lo
+*.a
+*.lib
+*.lai
+*.la
+*.so
+*.dylib
+*.dll
+*.ilk
+*.map
+*.gch
+*.pch
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Debug / dumps
+*.pdb
+*.dwo
+core
+*.core
+*.stackdump
+*.trc
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.opensdf
+*.suo
+*.user
+*.ncb
+*.sbr
+
+# VS Code
+.vscode/*.user
+.vscode/*.db
+.vscode/ipch/
+
+# JetBrains / CLion
+.idea/
+cmake-build-*/
+
+# Xcode
+DerivedData/
+*.xcodeproj
+*.xcworkspace*
+*.xcuserstate
+
+# OS / temp
+.DS_Store
+*~
+~$*
+Thumbs.db
+
+# Tests / logs
+test-results/
+*.log
+logs/*
+!logs/.gitkeep
+
+# AI tools
+.codeium/
+copilot.*
