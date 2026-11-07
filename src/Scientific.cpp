@@ -23,15 +23,14 @@ namespace scientific {
         // Нужен, потому что в радианах cos(pi/2) на double не равен нулю точно.
         constexpr double kTrigEpsilon = 1e-12;
 
-        // Границы допустимых углов: дальше приведение к периоду теряет точность
-        // (радианы) или выходит за диапазон long long (градусы).
+        // Границы допустимых углов
         constexpr double kMaxRadians = 1e8;
         constexpr double kMaxDegrees = 1e15;
 
         // Показатели степени по модулю меньше этого значения проверяются на "целость".
         constexpr double kMaxIntegerExponent = 1e18;
 
-        // exp(y) переполняется при y > ln(DBL_MAX) и обращается в 0 при y < ~-745.2
+        // exp(y) переполняется или обращается в 0
         constexpr double kExpOverflowArg = 709.782712893384;
         constexpr double kExpUnderflowArg = -745.2;
 
@@ -58,7 +57,7 @@ namespace scientific {
             return r;
         }
 
-        /// Округление до ближайшего целого (половинки - от нуля).
+        /// Округление до ближайшего целого (0.5 - от нуля).
         long long roundToInteger(double v) {
             return static_cast<long long>(v < 0.0 ? v - 0.5 : v + 0.5);
         }
@@ -72,7 +71,7 @@ namespace scientific {
         // exp и ln (нужны только для дробных степеней, наружу не выставляются)
         // ---------------------------------------------------------------------------
 
-        /// Натуральный логарифм, x > 0 и конечно.
+        /// Натуральный логарифм, x > 0:
         /// x = m * 2^k, m в [sqrt(1/2), sqrt(2)); ln(m) = 2 * atanh((m-1)/(m+1)).
         double lnPositive(double x) {
             int k = 0;
@@ -85,7 +84,7 @@ namespace scientific {
                 --k;
             }
 
-            const double z = (x - 1.0) / (x + 1.0);  // |z| <= 0.1716
+            const double z = (x - 1.0) / (x + 1.0);
             const double z2 = z * z;
             double term = z;
             double sum = 0.0;
@@ -96,7 +95,7 @@ namespace scientific {
             return 2.0 * sum + static_cast<double>(k) * kLn2;
         }
 
-        /// Экспонента. y = k*ln2 + r, |r| <= ln2/2; e^y = e^r * 2^k.
+        /// Экспонента: y = k*ln2 + r, |r| <= ln2/2; e^y = e^r * 2^k.
         double expValue(double y) {
             if (y > kExpOverflowArg) {
                 throw std::overflow_error("Result is out of range");
@@ -164,7 +163,7 @@ namespace scientific {
         // Корни
         // ---------------------------------------------------------------------------
 
-        /// Квадратный корень, x > 0 и конечно (метод Ньютона).
+        /// Квадратный корень, x > 0
         double squareRoot(double x) {
             // x = m * 4^k, m в [1, 4)  =>  sqrt(x) = sqrt(m) * 2^k (умножения на 4 и 2 точные).
             int k = 0;
@@ -370,7 +369,7 @@ namespace scientific {
             if (degree % 2 == 0) {
                 throw std::invalid_argument("Even-degree root of a negative number");
             }
-            return -nthRootPositive(-x, degree);  // нечётный корень: ∛(-8) = -2
+            return -nthRootPositive(-x, degree);
         }
 
         return degree == 2 ? squareRoot(x) : nthRootPositive(x, degree);
