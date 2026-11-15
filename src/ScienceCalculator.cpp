@@ -15,6 +15,8 @@
 
 #include <spdlog/spdlog.h>
 
+#include "History.hpp"
+
 
 namespace
 {
@@ -102,13 +104,39 @@ namespace
         }
     }
 
-    /// Число без хвоста нулей: 5 -> "5", 0.5 -> "0.5".
-    std::string formatNumber(double value)
+    using history::formatNumber; // число без хвоста нулей
+
+    /// Убрать парные кавычки вокруг имени файла (так вставляет путь перетаскивание файла в консоль Windows).
+    std::string unquote(const std::string& s)
     {
-        std::ostringstream out;
-        out << std::setprecision(12) << value;
-        return out.str();
+        if (s.size() >= 2 && s.front() == '"' && s.back() == '"')
+        {
+            return trim(s.substr(1, s.size() - 2));
+        }
+        return s;
     }
+
+    /// Вопрос "да/нет"; пустой ввод означает "нет".
+    bool askYesNo(const std::string& prompt)
+    {
+        while (true)
+        {
+            const std::string answer = readLine(prompt);
+            const std::string lower = toLower(answer);
+            if (answer.empty() || lower == "n" || lower == "no" || answer == "н" || answer == "Н" ||
+                answer == "нет" || answer == "Нет" || answer == "НЕТ")
+            {
+                return false;
+            }
+            if (lower == "y" || lower == "yes" || answer == "д" || answer == "Д" || answer == "да" ||
+                answer == "Да" || answer == "ДА")
+            {
+                return true;
+            }
+            std::cout << "  Ответьте «да» или «нет».\n";
+        }
+    }
+
 
     /// Таблица операций инженерного режима: обозначение и число операндов (в порядке показа в меню).
     struct Operation
@@ -168,6 +196,10 @@ void AppCalculator::run(int argc, char* argv[])
         }
         else
         {
+            if (!m_loadHistoryPath.empty())
+            {
+                loadHistory(m_loadHistoryPath);
+            }
             if (m_startMode == "scientific" || m_startMode == "engineering")
             {
                 scientificMenu();
@@ -214,12 +246,23 @@ void AppCalculator::parseArguments(int argc, char* argv[])
         {
             std::cout << "Параметр --calculate пока не поддерживается.\n";
         }
-        else if (arg.rfind("--load-history", 0) == 0)
+        else if (arg == "--load-history")
         {
-            std::cout << "Параметр --load-history пока не поддерживается.\n";
-            if (arg == "--load-history" && i + 1 < argc)
+            if (i + 1 < argc)
             {
-                ++i; // пропускаем имя файла
+                m_loadHistoryPath = unquote(argv[++i]);
+            }
+            else
+            {
+                std::cout << "Для --load-history нужно указать имя файла.\n";
+            }
+        }
+        else if (arg.rfind("--load-history=", 0) == 0)
+        {
+            m_loadHistoryPath = unquote(arg.substr(std::string("--load-history=").size()));
+            if (m_loadHistoryPath.empty())
+            {
+                std::cout << "Для --load-history нужно указать имя файла.\n";
             }
         }
         else
@@ -248,6 +291,7 @@ void AppCalculator::printHelp() const
     std::cout << "Расширенный консольный калькулятор\n"
         "Использование: app_calculator [параметры]\n"
         "  --mode=scientific       сразу открыть инженерный режим\n"
+        "  --load-history ФАЙЛ     загрузить историю из файла при запуске (например, history.txt)\n"
         "  --log-level=УРОВЕНЬ     trace, debug, info, warn, error, critical, off\n"
         "  --help                  показать эту справку\n";
 }
@@ -388,21 +432,7 @@ void AppCalculator::runOperation(const std::string& symbol, std::size_t operands
     {
         const double result = calculate(symbol, args[0], args[1]);
 
-        std::string record;
-        if (isRoot)
-        {
-            const std::string degree = args[1] == 2.0 ? "" : "[" + formatNumber(args[1]) + "]";
-            record = symbol + degree + "(" + formatNumber(args[0]) + ")";
-        }
-        else if (operands == 1)
-        {
-            record = symbol + "(" + formatNumber(args[0]) + ")";
-        }
-        else
-        {
-            record = formatNumber(args[0]) + " " + symbol + " " + formatNumber(args[1]);
-        }
-        record += " = " + formatNumber(result);
+        const std::string record = history::formatRecord(symbol, operands, args[0], args[1], result);
 
         m_lastResult = result;
         m_history.push_back(record);
@@ -459,8 +489,8 @@ void AppCalculator::historyMenu()
         std::cout << "\n=== История ===\n"
             "  1. Показать\n"
             "  2. Очистить\n"
-            "  3. Сохранить в файл  (пока не реализовано)\n"
-            "  4. Загрузить из файла  (пока не реализовано)\n"
+            "  3. Сохранить в файл\n"
+            "  4. Загрузить из файла\n"
             "  0. Назад\n";
         switch (askMenuItem(4))
         {
@@ -472,11 +502,92 @@ void AppCalculator::historyMenu()
             std::cout << "История очищена.\n";
             break;
         case 3:
+            saveHistory();
+            break;
         case 4:
-            std::cout << "Эта возможность пока не реализована.\n";
+            loadHistory(askFileName());
             break;
         default:
             return;
         }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// История: файл
+// ---------------------------------------------------------------------------
+
+std::string AppCalculator::askFileName() const
+{
+    const std::string name = unquote(readLine("Имя файла (Enter — " + std::string(kDefaultHistoryFile) + "): "));
+    return name.empty() ? kDefaultHistoryFile : name;
+}
+
+void AppCalculator::saveHistory()
+{
+    if (m_history.empty())
+    {
+        std::cout << "История пуста, сохранять нечего.\n";
+        return;
+    }
+
+    const std::string path = askFileName();
+    if (history::fileExists(path) &&
+        !askYesNo("Файл '" + path + "' уже существует. Перезаписать? (да/нет): "))
+    {
+        std::cout << "Сохранение отменено.\n";
+        return;
+    }
+
+    try
+    {
+        history::save(path, m_history);
+        spdlog::info("История сохранена в '{}': {} записей", path, m_history.size());
+        std::cout << "История сохранена в '" << path << "' (записей: " << m_history.size() << ").\n";
+    }
+    catch (const std::exception& e)
+    {
+        spdlog::error("Не удалось сохранить историю в '{}': {}", path, e.what());
+        std::cout << "Ошибка: " << e.what() << '\n';
+    }
+}
+
+void AppCalculator::loadHistory(const std::string& path)
+{
+    try
+    {
+        const history::LoadResult loaded = history::load(path);
+
+        // Загруженные записи добавляются в конец текущей истории.
+        m_history.insert(m_history.end(), loaded.records.begin(), loaded.records.end());
+        spdlog::info("История загружена из '{}': {} записей, пропущено {}", path, loaded.records.size(),
+            loaded.skipped);
+
+        std::cout << "Загружено записей: " << loaded.records.size() << " (файл '" << path << "')";
+        if (loaded.skipped > 0)
+        {
+            std::cout << ", пропущено некорректных строк: " << loaded.skipped;
+        }
+        std::cout << ".\n";
+        if (loaded.truncated)
+        {
+            std::cout << "Достигнут предел в " << history::kMaxRecords << " записей, остальное не прочитано.\n";
+        }
+
+        if (loaded.records.empty())
+        {
+            std::cout << "В файле нет ни одной корректной записи истории.\n";
+        }
+        else
+        {
+            // результат последней загруженной записи можно сразу использовать (Enter)
+            m_lastResult = history::parseRecord(loaded.records.back());
+            std::cout << "Последний результат: " << formatNumber(*m_lastResult) << '\n';
+        }
+    }
+    catch (const std::exception& e)
+    {
+        spdlog::error("Не удалось загрузить историю из '{}': {}", path, e.what());
+        std::cout << "Ошибка: " << e.what() << '\n';
     }
 }

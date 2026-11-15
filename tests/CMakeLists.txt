@@ -1,6 +1,7 @@
 # Создаём исполняемый файл для тестов
 add_executable(tests_calculator
-    tests_Standart.cpp
+    tests_Scientific.cpp
+    tests_History.cpp
 )
 
 # Линкуем с библиотекой проекта, это автоматически добавляет путь "../include"

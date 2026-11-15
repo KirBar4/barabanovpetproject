@@ -5,6 +5,7 @@ add_executable(science_calculator
 
 add_library(lib_calculator
     Scientific.cpp
+    History.cpp
 )
 
 target_include_directories(lib_calculator
@@ -17,12 +18,12 @@ target_link_libraries(lib_calculator
         spdlog::spdlog
 )
 
-target_link_libraries(app_calculator
+target_link_libraries(science_calculator
     PRIVATE
         lib_calculator
 )
 
-target_include_directories(app_calculator
+target_include_directories(science_calculator
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
 )
