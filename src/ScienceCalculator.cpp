@@ -21,7 +21,7 @@
 namespace
 {
 
-    /// Бросается, когда ввод закончился (Ctrl+D / Ctrl+Z / конец файла): программа завершается.
+    /// Р‘СЂРѕСЃР°РµС‚СЃСЏ, РєРѕРіРґР° РІРІРѕРґ Р·Р°РєРѕРЅС‡РёР»СЃСЏ (Ctrl+D / Ctrl+Z / РєРѕРЅРµС† С„Р°Р№Р»Р°): РїСЂРѕРіСЂР°РјРјР° Р·Р°РІРµСЂС€Р°РµС‚СЃСЏ.
     struct InputClosed
     {
     };
@@ -41,7 +41,7 @@ namespace
         return s;
     }
 
-    /// Показать приглашение и прочитать строку.
+    /// РџРѕРєР°Р·Р°С‚СЊ РїСЂРёРіР»Р°С€РµРЅРёРµ Рё РїСЂРѕС‡РёС‚Р°С‚СЊ СЃС‚СЂРѕРєСѓ.
     std::string readLine(const std::string& prompt)
     {
         std::cout << prompt << std::flush;
@@ -54,7 +54,7 @@ namespace
         return trim(line);
     }
 
-    /// Число из строки; допускается запятая как десятичный разделитель.
+    /// Р§РёСЃР»Рѕ РёР· СЃС‚СЂРѕРєРё; РґРѕРїСѓСЃРєР°РµС‚СЃСЏ Р·Р°РїСЏС‚Р°СЏ РєР°Рє РґРµСЃСЏС‚РёС‡РЅС‹Р№ СЂР°Р·РґРµР»РёС‚РµР»СЊ.
     std::optional<double> parseNumber(std::string text)
     {
         std::replace(text.begin(), text.end(), ',', '.');
@@ -71,7 +71,7 @@ namespace
         return value;
     }
 
-    /// Спросить число. Пустая строка -> std::nullopt. Некорректный ввод -> повторный запрос.
+    /// РЎРїСЂРѕСЃРёС‚СЊ С‡РёСЃР»Рѕ. РџСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР° -> std::nullopt. РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РІРІРѕРґ -> РїРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСЂРѕСЃ.
     std::optional<double> askNumber(const std::string& prompt)
     {
         while (true)
@@ -85,28 +85,28 @@ namespace
             {
                 return value;
             }
-            std::cout << "  Некорректное число. Повторите ввод или нажмите Enter.\n";
+            std::cout << "  РќРµРєРѕСЂСЂРµРєС‚РЅРѕРµ С‡РёСЃР»Рѕ. РџРѕРІС‚РѕСЂРёС‚Рµ РІРІРѕРґ РёР»Рё РЅР°Р¶РјРёС‚Рµ Enter.\n";
         }
     }
 
-    /// Спросить номер пункта меню (0..maxItem). Некорректный ввод -> повторный запрос.
+    /// РЎРїСЂРѕСЃРёС‚СЊ РЅРѕРјРµСЂ РїСѓРЅРєС‚Р° РјРµРЅСЋ (0..maxItem). РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РІРІРѕРґ -> РїРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСЂРѕСЃ.
     int askMenuItem(int maxItem)
     {
         while (true)
         {
-            const std::string line = readLine("Ваш выбор: ");
+            const std::string line = readLine("Р’Р°С€ РІС‹Р±РѕСЂ: ");
             const auto value = parseNumber(line);
             if (value && *value == std::floor(*value) && *value >= 0 && *value <= maxItem)
             {
                 return static_cast<int>(*value);
             }
-            std::cout << "  Введите номер пункта от 0 до " << maxItem << ".\n";
+            std::cout << "  Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РїСѓРЅРєС‚Р° РѕС‚ 0 РґРѕ " << maxItem << ".\n";
         }
     }
 
-    using history::formatNumber; // число без хвоста нулей
+    using history::formatNumber; // С‡РёСЃР»Рѕ Р±РµР· С…РІРѕСЃС‚Р° РЅСѓР»РµР№
 
-    /// Убрать парные кавычки вокруг имени файла (так вставляет путь перетаскивание файла в консоль Windows).
+    /// РЈР±СЂР°С‚СЊ РїР°СЂРЅС‹Рµ РєР°РІС‹С‡РєРё РІРѕРєСЂСѓРі РёРјРµРЅРё С„Р°Р№Р»Р° (С‚Р°Рє РІСЃС‚Р°РІР»СЏРµС‚ РїСѓС‚СЊ РїРµСЂРµС‚Р°СЃРєРёРІР°РЅРёРµ С„Р°Р№Р»Р° РІ РєРѕРЅСЃРѕР»СЊ Windows).
     std::string unquote(const std::string& s)
     {
         if (s.size() >= 2 && s.front() == '"' && s.back() == '"')
@@ -116,29 +116,29 @@ namespace
         return s;
     }
 
-    /// Вопрос "да/нет"; пустой ввод означает "нет".
+    /// Р’РѕРїСЂРѕСЃ "РґР°/РЅРµС‚"; РїСѓСЃС‚РѕР№ РІРІРѕРґ РѕР·РЅР°С‡Р°РµС‚ "РЅРµС‚".
     bool askYesNo(const std::string& prompt)
     {
         while (true)
         {
             const std::string answer = readLine(prompt);
             const std::string lower = toLower(answer);
-            if (answer.empty() || lower == "n" || lower == "no" || answer == "н" || answer == "Н" ||
-                answer == "нет" || answer == "Нет" || answer == "НЕТ")
+            if (answer.empty() || lower == "n" || lower == "no" || answer == "РЅ" || answer == "Рќ" ||
+                answer == "РЅРµС‚" || answer == "РќРµС‚" || answer == "РќР•Рў")
             {
                 return false;
             }
-            if (lower == "y" || lower == "yes" || answer == "д" || answer == "Д" || answer == "да" ||
-                answer == "Да" || answer == "ДА")
+            if (lower == "y" || lower == "yes" || answer == "Рґ" || answer == "Р”" || answer == "РґР°" ||
+                answer == "Р”Р°" || answer == "Р”Рђ")
             {
                 return true;
             }
-            std::cout << "  Ответьте «да» или «нет».\n";
+            std::cout << "  РћС‚РІРµС‚СЊС‚Рµ В«РґР°В» РёР»Рё В«РЅРµС‚В».\n";
         }
     }
 
 
-    /// Таблица операций инженерного режима: обозначение и число операндов (в порядке показа в меню).
+    /// РўР°Р±Р»РёС†Р° РѕРїРµСЂР°С†РёР№ РёРЅР¶РµРЅРµСЂРЅРѕРіРѕ СЂРµР¶РёРјР°: РѕР±РѕР·РЅР°С‡РµРЅРёРµ Рё С‡РёСЃР»Рѕ РѕРїРµСЂР°РЅРґРѕРІ (РІ РїРѕСЂСЏРґРєРµ РїРѕРєР°Р·Р° РІ РјРµРЅСЋ).
     struct Operation
     {
         std::string symbol;
@@ -155,13 +155,13 @@ namespace
 
 } // namespace
 
-// инициализация статического указателя
+// РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃС‚Р°С‚РёС‡РµСЃРєРѕРіРѕ СѓРєР°Р·Р°С‚РµР»СЏ
 AppCalculator* AppCalculator::instance = nullptr;
 
-// приватный конструктор
+// РїСЂРёРІР°С‚РЅС‹Р№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
 AppCalculator::AppCalculator() {}
 
-// метод доступа к единственному объекту
+// РјРµС‚РѕРґ РґРѕСЃС‚СѓРїР° Рє РµРґРёРЅСЃС‚РІРµРЅРЅРѕРјСѓ РѕР±СЉРµРєС‚Сѓ
 AppCalculator* AppCalculator::getInstance()
 {
     spdlog::trace("AppCalculator getInstance() called.");
@@ -179,13 +179,13 @@ void AppCalculator::destroyInstance()
     instance = nullptr;
 }
 
-// метод run — принимает аргументы командной строки
+// РјРµС‚РѕРґ run вЂ” РїСЂРёРЅРёРјР°РµС‚ Р°СЂРіСѓРјРµРЅС‚С‹ РєРѕРјР°РЅРґРЅРѕР№ СЃС‚СЂРѕРєРё
 void AppCalculator::run(int argc, char* argv[])
 {
-    spdlog::set_level(spdlog::level::err); // по умолчанию в консоль попадают только ошибки
+    spdlog::set_level(spdlog::level::err); // РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РІ РєРѕРЅСЃРѕР»СЊ РїРѕРїР°РґР°СЋС‚ С‚РѕР»СЊРєРѕ РѕС€РёР±РєРё
     parseArguments(argc, argv);
 
-    spdlog::info("Запуск калькулятора...");
+    spdlog::info("Р—Р°РїСѓСЃРє РєР°Р»СЊРєСѓР»СЏС‚РѕСЂР°...");
     spdlog::trace("AppCalculator run() called with {} arguments.", argc);
 
     try
@@ -206,21 +206,21 @@ void AppCalculator::run(int argc, char* argv[])
             }
             else if (!m_startMode.empty())
             {
-                std::cout << "Режим '" << m_startMode << "' пока не реализован.\n";
+                std::cout << "Р РµР¶РёРј '" << m_startMode << "' РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅ.\n";
             }
             mainMenu();
         }
     }
     catch (const InputClosed&)
     {
-        std::cout << "Ввод завершён. До свидания!\n";
+        std::cout << "Р’РІРѕРґ Р·Р°РІРµСЂС€С‘РЅ. Р”Рѕ СЃРІРёРґР°РЅРёСЏ!\n";
     }
 
-    spdlog::info("Завершение работы калькулятора...");
+    spdlog::info("Р—Р°РІРµСЂС€РµРЅРёРµ СЂР°Р±РѕС‚С‹ РєР°Р»СЊРєСѓР»СЏС‚РѕСЂР°...");
 }
 
 // ---------------------------------------------------------------------------
-// Параметры командной строки
+// РџР°СЂР°РјРµС‚СЂС‹ РєРѕРјР°РЅРґРЅРѕР№ СЃС‚СЂРѕРєРё
 // ---------------------------------------------------------------------------
 
 void AppCalculator::parseArguments(int argc, char* argv[])
@@ -242,9 +242,9 @@ void AppCalculator::parseArguments(int argc, char* argv[])
         {
             m_showHelp = true;
         }
-        else if (arg.rfind("--calculate", 0) == 0)
+        else if (arg == "--calculate" || arg.rfind("--calculate", 0) == 0)
         {
-            std::cout << "Параметр --calculate пока не поддерживается.\n";
+            std::cout << "РџР°СЂР°РјРµС‚СЂ --calculate РїРѕРєР° РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚СЃСЏ.\n";
         }
         else if (arg == "--load-history")
         {
@@ -254,7 +254,7 @@ void AppCalculator::parseArguments(int argc, char* argv[])
             }
             else
             {
-                std::cout << "Для --load-history нужно указать имя файла.\n";
+                std::cout << "Р”Р»СЏ --load-history РЅСѓР¶РЅРѕ СѓРєР°Р·Р°С‚СЊ РёРјСЏ С„Р°Р№Р»Р°.\n";
             }
         }
         else if (arg.rfind("--load-history=", 0) == 0)
@@ -262,12 +262,12 @@ void AppCalculator::parseArguments(int argc, char* argv[])
             m_loadHistoryPath = unquote(arg.substr(std::string("--load-history=").size()));
             if (m_loadHistoryPath.empty())
             {
-                std::cout << "Для --load-history нужно указать имя файла.\n";
+                std::cout << "Р”Р»СЏ --load-history РЅСѓР¶РЅРѕ СѓРєР°Р·Р°С‚СЊ РёРјСЏ С„Р°Р№Р»Р°.\n";
             }
         }
         else
         {
-            std::cout << "Неизвестный параметр: " << arg << " (список: --help)\n";
+            std::cout << "РќРµРёР·РІРµСЃС‚РЅС‹Р№ РїР°СЂР°РјРµС‚СЂ: " << arg << " (СЃРїРёСЃРѕРє: --help)\n";
         }
     }
 }
@@ -279,8 +279,8 @@ void AppCalculator::setLogLevel(const std::string& name)
     const std::string level = toLower(name);
     if (std::find(known.begin(), known.end(), level) == known.end())
     {
-        std::cout << "Неизвестный уровень логирования '" << name
-            << "' (допустимо: trace, debug, info, warn, error, critical, off).\n";
+        std::cout << "РќРµРёР·РІРµСЃС‚РЅС‹Р№ СѓСЂРѕРІРµРЅСЊ Р»РѕРіРёСЂРѕРІР°РЅРёСЏ '" << name
+            << "' (РґРѕРїСѓСЃС‚РёРјРѕ: trace, debug, info, warn, error, critical, off).\n";
         return;
     }
     spdlog::set_level(spdlog::level::from_str(level));
@@ -288,37 +288,37 @@ void AppCalculator::setLogLevel(const std::string& name)
 
 void AppCalculator::printHelp() const
 {
-    std::cout << "Расширенный консольный калькулятор\n"
-        "Использование: app_calculator [параметры]\n"
-        "  --mode=scientific       сразу открыть инженерный режим\n"
-        "  --load-history ФАЙЛ     загрузить историю из файла при запуске (например, history.txt)\n"
-        "  --log-level=УРОВЕНЬ     trace, debug, info, warn, error, critical, off\n"
-        "  --help                  показать эту справку\n";
+    std::cout << "Р Р°СЃС€РёСЂРµРЅРЅС‹Р№ РєРѕРЅСЃРѕР»СЊРЅС‹Р№ РєР°Р»СЊРєСѓР»СЏС‚РѕСЂ\n"
+        "РСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ: app_calculator [РїР°СЂР°РјРµС‚СЂС‹]\n"
+        "  --mode=scientific       СЃСЂР°Р·Сѓ РѕС‚РєСЂС‹С‚СЊ РёРЅР¶РµРЅРµСЂРЅС‹Р№ СЂРµР¶РёРј\n"
+        "  --load-history Р¤РђР™Р›     Р·Р°РіСЂСѓР·РёС‚СЊ РёСЃС‚РѕСЂРёСЋ РёР· С„Р°Р№Р»Р° РїСЂРё Р·Р°РїСѓСЃРєРµ (РЅР°РїСЂРёРјРµСЂ, history.txt)\n"
+        "  --log-level=РЈР РћР’Р•РќР¬     trace, debug, info, warn, error, critical, off\n"
+        "  --help                  РїРѕРєР°Р·Р°С‚СЊ СЌС‚Сѓ СЃРїСЂР°РІРєСѓ\n";
 }
 
 // ---------------------------------------------------------------------------
-// Меню 1-го уровня: выбор режима
+// РњРµРЅСЋ 1-РіРѕ СѓСЂРѕРІРЅСЏ: РІС‹Р±РѕСЂ СЂРµР¶РёРјР°
 // ---------------------------------------------------------------------------
 
 void AppCalculator::mainMenu()
 {
     static const std::vector<std::string> modes = {
-        "Стандартный", "Инженерный", "Программист", "Вычисление выражений",
-        "Работа с числами", "Работа со строками", "Работа с датами",
-        "Сортировки массивов данных", "История", "Выход" };
+        "РЎС‚Р°РЅРґР°СЂС‚РЅС‹Р№", "РРЅР¶РµРЅРµСЂРЅС‹Р№", "РџСЂРѕРіСЂР°РјРјРёСЃС‚", "Р’С‹С‡РёСЃР»РµРЅРёРµ РІС‹СЂР°Р¶РµРЅРёР№",
+        "Р Р°Р±РѕС‚Р° СЃ С‡РёСЃР»Р°РјРё", "Р Р°Р±РѕС‚Р° СЃРѕ СЃС‚СЂРѕРєР°РјРё", "Р Р°Р±РѕС‚Р° СЃ РґР°С‚Р°РјРё",
+        "РЎРѕСЂС‚РёСЂРѕРІРєРё РјР°СЃСЃРёРІРѕРІ РґР°РЅРЅС‹С…", "РСЃС‚РѕСЂРёСЏ", "Р’С‹С…РѕРґ" };
 
     while (true)
     {
-        std::cout << "\n=== Выбор режима ===\n";
+        std::cout << "\n=== Р’С‹Р±РѕСЂ СЂРµР¶РёРјР° ===\n";
         for (std::size_t i = 0; i < modes.size(); ++i)
         {
             const bool available = (i == 1 || i == 8 || i == 9);
             std::cout << std::setw(3) << (i + 1) << ". " << modes[i]
-                << (available ? "" : "  (пока не реализовано)") << '\n';
+                << (available ? "" : "  (РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅРѕ)") << '\n';
         }
 
         const int choice = askMenuItem(static_cast<int>(modes.size()));
-        spdlog::debug("Главное меню: выбран пункт {}", choice);
+        spdlog::debug("Р“Р»Р°РІРЅРѕРµ РјРµРЅСЋ: РІС‹Р±СЂР°РЅ РїСѓРЅРєС‚ {}", choice);
         switch (choice)
         {
         case 2:
@@ -331,14 +331,14 @@ void AppCalculator::mainMenu()
         case 0:
             return;
         default:
-            std::cout << "Режим «" << modes[static_cast<std::size_t>(choice - 1)]
-                << "» пока не реализован.\n";
+            std::cout << "Р РµР¶РёРј В«" << modes[static_cast<std::size_t>(choice - 1)]
+                << "В» РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅ.\n";
         }
     }
 }
 
 // ---------------------------------------------------------------------------
-// Меню 2-го уровня: инженерный режим
+// РњРµРЅСЋ 2-РіРѕ СѓСЂРѕРІРЅСЏ: РёРЅР¶РµРЅРµСЂРЅС‹Р№ СЂРµР¶РёРј
 // ---------------------------------------------------------------------------
 
 void AppCalculator::scientificMenu()
@@ -347,23 +347,23 @@ void AppCalculator::scientificMenu()
 
     while (true)
     {
-        std::cout << "\n=== Инженерный режим (углы: "
-            << (m_angleUnit == scientific::AngleUnit::Radians ? "радианы" : "градусы") << ") ===\n";
+        std::cout << "\n=== РРЅР¶РµРЅРµСЂРЅС‹Р№ СЂРµР¶РёРј (СѓРіР»С‹: "
+            << (m_angleUnit == scientific::AngleUnit::Radians ? "СЂР°РґРёР°РЅС‹" : "РіСЂР°РґСѓСЃС‹") << ") ===\n";
         if (m_lastResult)
         {
-            std::cout << "Последний результат: " << formatNumber(*m_lastResult) << '\n';
+            std::cout << "РџРѕСЃР»РµРґРЅРёР№ СЂРµР·СѓР»СЊС‚Р°С‚: " << formatNumber(*m_lastResult) << '\n';
         }
 
-        std::cout << "Операции:";
+        std::cout << "РћРїРµСЂР°С†РёРё:";
         for (int i = 0; i < n; ++i)
         {
             std::cout << "  " << (i + 1) << ") " << operations()[static_cast<std::size_t>(i)].symbol;
         }
-        std::cout << "\nДействия: " << (n + 1) << ") Радианы/градусы  " << (n + 2) << ") История  "
-            << (n + 3) << ") Сбросить всё  0) Назад\n";
+        std::cout << "\nР”РµР№СЃС‚РІРёСЏ: " << (n + 1) << ") Р Р°РґРёР°РЅС‹/РіСЂР°РґСѓСЃС‹  " << (n + 2) << ") РСЃС‚РѕСЂРёСЏ  "
+            << (n + 3) << ") РЎР±СЂРѕСЃРёС‚СЊ РІСЃС‘  0) РќР°Р·Р°Рґ\n";
 
         const int choice = askMenuItem(n + 3);
-        spdlog::debug("Инженерный режим: выбран пункт {}", choice);
+        spdlog::debug("РРЅР¶РµРЅРµСЂРЅС‹Р№ СЂРµР¶РёРј: РІС‹Р±СЂР°РЅ РїСѓРЅРєС‚ {}", choice);
 
         if (choice == 0)
         {
@@ -387,7 +387,7 @@ void AppCalculator::scientificMenu()
         {
             m_lastResult.reset();
             m_history.clear();
-            std::cout << "Результат и история очищены.\n";
+            std::cout << "Р РµР·СѓР»СЊС‚Р°С‚ Рё РёСЃС‚РѕСЂРёСЏ РѕС‡РёС‰РµРЅС‹.\n";
         }
     }
 }
@@ -396,13 +396,13 @@ void AppCalculator::runOperation(const std::string& symbol, std::size_t operands
 {
     double args[2] = { 0.0, 0.0 };
 
-    // 1. спрашиваем операнды (первый можно не вводить, а взять предыдущий результат)
+    // 1. СЃРїСЂР°С€РёРІР°РµРј РѕРїРµСЂР°РЅРґС‹ (РїРµСЂРІС‹Р№ РјРѕР¶РЅРѕ РЅРµ РІРІРѕРґРёС‚СЊ, Р° РІР·СЏС‚СЊ РїСЂРµРґС‹РґСѓС‰РёР№ СЂРµР·СѓР»СЊС‚Р°С‚)
     for (std::size_t i = 0; i < operands; ++i)
     {
         const bool canReuse = (i == 0) && m_lastResult.has_value();
-        std::string prompt = operands == 1 ? "Число" : (i == 0 ? "Первое число" : "Второе число");
-        prompt += canReuse ? " (Enter — взять результат " + formatNumber(*m_lastResult) + "): "
-            : " (Enter — отмена): ";
+        std::string prompt = operands == 1 ? "Р§РёСЃР»Рѕ" : (i == 0 ? "РџРµСЂРІРѕРµ С‡РёСЃР»Рѕ" : "Р’С‚РѕСЂРѕРµ С‡РёСЃР»Рѕ");
+        prompt += canReuse ? " (Enter вЂ” РІР·СЏС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚ " + formatNumber(*m_lastResult) + "): "
+            : " (Enter вЂ” РѕС‚РјРµРЅР°): ";
 
         const auto value = askNumber(prompt);
         if (value)
@@ -415,19 +415,19 @@ void AppCalculator::runOperation(const std::string& symbol, std::size_t operands
         }
         else
         {
-            std::cout << "Операция отменена.\n";
+            std::cout << "РћРїРµСЂР°С†РёСЏ РѕС‚РјРµРЅРµРЅР°.\n";
             return;
         }
     }
 
-    // 2. для корня спрашиваем степень (она передаётся вторым аргументом: sqrt(x, n))
+    // 2. РґР»СЏ РєРѕСЂРЅСЏ СЃРїСЂР°С€РёРІР°РµРј СЃС‚РµРїРµРЅСЊ (РѕРЅР° РїРµСЂРµРґР°С‘С‚СЃСЏ РІС‚РѕСЂС‹Рј Р°СЂРіСѓРјРµРЅС‚РѕРј: sqrt(x, n))
     const bool isRoot = (symbol == "sqrt");
     if (isRoot)
     {
-        args[1] = askNumber("Степень корня (Enter — 2): ").value_or(2.0);
+        args[1] = askNumber("РЎС‚РµРїРµРЅСЊ РєРѕСЂРЅСЏ (Enter вЂ” 2): ").value_or(2.0);
     }
 
-    // 3. считаем; исключения библиотеки (деление на 0, sqrt(-1), tg(90°) ...) показываем пользователю
+    // 3. СЃС‡РёС‚Р°РµРј; РёСЃРєР»СЋС‡РµРЅРёСЏ Р±РёР±Р»РёРѕС‚РµРєРё (РґРµР»РµРЅРёРµ РЅР° 0, sqrt(-1), tg(90В°) ...) РїРѕРєР°Р·С‹РІР°РµРј РїРѕР»СЊР·РѕРІР°С‚РµР»СЋ
     try
     {
         const double result = calculate(symbol, args[0], args[1]);
@@ -436,18 +436,18 @@ void AppCalculator::runOperation(const std::string& symbol, std::size_t operands
 
         m_lastResult = result;
         m_history.push_back(record);
-        spdlog::debug("Выполнено: {}", record);
-        std::cout << "Результат: " << formatNumber(result) << '\n';
+        spdlog::debug("Р’С‹РїРѕР»РЅРµРЅРѕ: {}", record);
+        std::cout << "Р РµР·СѓР»СЊС‚Р°С‚: " << formatNumber(result) << '\n';
     }
     catch (const std::exception& e)
     {
-        spdlog::warn("Операция '{}' не выполнена: {}", symbol, e.what());
-        std::cout << "Ошибка: " << e.what() << '\n';
+        spdlog::warn("РћРїРµСЂР°С†РёСЏ '{}' РЅРµ РІС‹РїРѕР»РЅРµРЅР°: {}", symbol, e.what());
+        std::cout << "РћС€РёР±РєР°: " << e.what() << '\n';
     }
 }
 
-/// Вызывает функцию библиотеки по обозначению операции.
-/// Для унарных операций b не используется, для sqrt это степень корня.
+/// Р’С‹Р·С‹РІР°РµС‚ С„СѓРЅРєС†РёСЋ Р±РёР±Р»РёРѕС‚РµРєРё РїРѕ РѕР±РѕР·РЅР°С‡РµРЅРёСЋ РѕРїРµСЂР°С†РёРё.
+/// Р”Р»СЏ СѓРЅР°СЂРЅС‹С… РѕРїРµСЂР°С†РёР№ b РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ, РґР»СЏ sqrt СЌС‚Рѕ СЃС‚РµРїРµРЅСЊ РєРѕСЂРЅСЏ.
 double AppCalculator::calculate(const std::string& symbol, double a, double b) const
 {
     if (symbol == "+") return scientific::add(a, b);
@@ -465,17 +465,17 @@ double AppCalculator::calculate(const std::string& symbol, double a, double b) c
 }
 
 // ---------------------------------------------------------------------------
-// История
+// РСЃС‚РѕСЂРёСЏ
 // ---------------------------------------------------------------------------
 
 void AppCalculator::printHistory() const
 {
     if (m_history.empty())
     {
-        std::cout << "История пуста.\n";
+        std::cout << "РСЃС‚РѕСЂРёСЏ РїСѓСЃС‚Р°.\n";
         return;
     }
-    std::cout << "История:\n";
+    std::cout << "РСЃС‚РѕСЂРёСЏ:\n";
     int number = 0;
     std::for_each(m_history.begin(), m_history.end(), [&number](const std::string& line) {
         std::cout << std::setw(3) << ++number << ". " << line << '\n';
@@ -486,12 +486,12 @@ void AppCalculator::historyMenu()
 {
     while (true)
     {
-        std::cout << "\n=== История ===\n"
-            "  1. Показать\n"
-            "  2. Очистить\n"
-            "  3. Сохранить в файл\n"
-            "  4. Загрузить из файла\n"
-            "  0. Назад\n";
+        std::cout << "\n=== РСЃС‚РѕСЂРёСЏ ===\n"
+            "  1. РџРѕРєР°Р·Р°С‚СЊ\n"
+            "  2. РћС‡РёСЃС‚РёС‚СЊ\n"
+            "  3. РЎРѕС…СЂР°РЅРёС‚СЊ РІ С„Р°Р№Р»\n"
+            "  4. Р—Р°РіСЂСѓР·РёС‚СЊ РёР· С„Р°Р№Р»Р°\n"
+            "  0. РќР°Р·Р°Рґ\n";
         switch (askMenuItem(4))
         {
         case 1:
@@ -499,7 +499,7 @@ void AppCalculator::historyMenu()
             break;
         case 2:
             m_history.clear();
-            std::cout << "История очищена.\n";
+            std::cout << "РСЃС‚РѕСЂРёСЏ РѕС‡РёС‰РµРЅР°.\n";
             break;
         case 3:
             saveHistory();
@@ -514,12 +514,12 @@ void AppCalculator::historyMenu()
 }
 
 // ---------------------------------------------------------------------------
-// История: файл
+// РСЃС‚РѕСЂРёСЏ: С„Р°Р№Р»
 // ---------------------------------------------------------------------------
 
 std::string AppCalculator::askFileName() const
 {
-    const std::string name = unquote(readLine("Имя файла (Enter — " + std::string(kDefaultHistoryFile) + "): "));
+    const std::string name = unquote(readLine("РРјСЏ С„Р°Р№Р»Р° (Enter вЂ” " + std::string(kDefaultHistoryFile) + "): "));
     return name.empty() ? kDefaultHistoryFile : name;
 }
 
@@ -527,28 +527,28 @@ void AppCalculator::saveHistory()
 {
     if (m_history.empty())
     {
-        std::cout << "История пуста, сохранять нечего.\n";
+        std::cout << "РСЃС‚РѕСЂРёСЏ РїСѓСЃС‚Р°, СЃРѕС…СЂР°РЅСЏС‚СЊ РЅРµС‡РµРіРѕ.\n";
         return;
     }
 
     const std::string path = askFileName();
     if (history::fileExists(path) &&
-        !askYesNo("Файл '" + path + "' уже существует. Перезаписать? (да/нет): "))
+        !askYesNo("Р¤Р°Р№Р» '" + path + "' СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚. РџРµСЂРµР·Р°РїРёСЃР°С‚СЊ? (РґР°/РЅРµС‚): "))
     {
-        std::cout << "Сохранение отменено.\n";
+        std::cout << "РЎРѕС…СЂР°РЅРµРЅРёРµ РѕС‚РјРµРЅРµРЅРѕ.\n";
         return;
     }
 
     try
     {
         history::save(path, m_history);
-        spdlog::info("История сохранена в '{}': {} записей", path, m_history.size());
-        std::cout << "История сохранена в '" << path << "' (записей: " << m_history.size() << ").\n";
+        spdlog::info("РСЃС‚РѕСЂРёСЏ СЃРѕС…СЂР°РЅРµРЅР° РІ '{}': {} Р·Р°РїРёСЃРµР№", path, m_history.size());
+        std::cout << "РСЃС‚РѕСЂРёСЏ СЃРѕС…СЂР°РЅРµРЅР° РІ '" << path << "' (Р·Р°РїРёСЃРµР№: " << m_history.size() << ").\n";
     }
     catch (const std::exception& e)
     {
-        spdlog::error("Не удалось сохранить историю в '{}': {}", path, e.what());
-        std::cout << "Ошибка: " << e.what() << '\n';
+        spdlog::error("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РёСЃС‚РѕСЂРёСЋ РІ '{}': {}", path, e.what());
+        std::cout << "РћС€РёР±РєР°: " << e.what() << '\n';
     }
 }
 
@@ -558,36 +558,39 @@ void AppCalculator::loadHistory(const std::string& path)
     {
         const history::LoadResult loaded = history::load(path);
 
-        // Загруженные записи добавляются в конец текущей истории.
+        // Р—Р°РіСЂСѓР¶РµРЅРЅС‹Рµ Р·Р°РїРёСЃРё РґРѕР±Р°РІР»СЏСЋС‚СЃСЏ РІ РєРѕРЅРµС† С‚РµРєСѓС‰РµР№ РёСЃС‚РѕСЂРёРё.
         m_history.insert(m_history.end(), loaded.records.begin(), loaded.records.end());
-        spdlog::info("История загружена из '{}': {} записей, пропущено {}", path, loaded.records.size(),
+        spdlog::info("РСЃС‚РѕСЂРёСЏ Р·Р°РіСЂСѓР¶РµРЅР° РёР· '{}': {} Р·Р°РїРёСЃРµР№, РїСЂРѕРїСѓС‰РµРЅРѕ {}", path, loaded.records.size(),
             loaded.skipped);
 
-        std::cout << "Загружено записей: " << loaded.records.size() << " (файл '" << path << "')";
+        std::cout << "Р—Р°РіСЂСѓР¶РµРЅРѕ Р·Р°РїРёСЃРµР№: " << loaded.records.size() << " (С„Р°Р№Р» '" << path << "')";
         if (loaded.skipped > 0)
         {
-            std::cout << ", пропущено некорректных строк: " << loaded.skipped;
+            std::cout << ", РїСЂРѕРїСѓС‰РµРЅРѕ РЅРµРєРѕСЂСЂРµРєС‚РЅС‹С… СЃС‚СЂРѕРє: " << loaded.skipped;
         }
         std::cout << ".\n";
         if (loaded.truncated)
         {
-            std::cout << "Достигнут предел в " << history::kMaxRecords << " записей, остальное не прочитано.\n";
+            std::cout << "Р”РѕСЃС‚РёРіРЅСѓС‚ РїСЂРµРґРµР» РІ " << history::kMaxRecords << " Р·Р°РїРёСЃРµР№, РѕСЃС‚Р°Р»СЊРЅРѕРµ РЅРµ РїСЂРѕС‡РёС‚Р°РЅРѕ.\n";
         }
 
         if (loaded.records.empty())
         {
-            std::cout << "В файле нет ни одной корректной записи истории.\n";
+            std::cout << "Р’ С„Р°Р№Р»Рµ РЅРµС‚ РЅРё РѕРґРЅРѕР№ РєРѕСЂСЂРµРєС‚РЅРѕР№ Р·Р°РїРёСЃРё РёСЃС‚РѕСЂРёРё.\n";
         }
         else
         {
-            // результат последней загруженной записи можно сразу использовать (Enter)
+            // СЂРµР·СѓР»СЊС‚Р°С‚ РїРѕСЃР»РµРґРЅРµР№ Р·Р°РіСЂСѓР¶РµРЅРЅРѕР№ Р·Р°РїРёСЃРё РјРѕР¶РЅРѕ СЃСЂР°Р·Сѓ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ (Enter)
             m_lastResult = history::parseRecord(loaded.records.back());
-            std::cout << "Последний результат: " << formatNumber(*m_lastResult) << '\n';
+            if (m_lastResult)
+            {
+                std::cout << "РџРѕСЃР»РµРґРЅРёР№ СЂРµР·СѓР»СЊС‚Р°С‚: " << formatNumber(*m_lastResult) << '\n';
+            }
         }
     }
     catch (const std::exception& e)
     {
-        spdlog::error("Не удалось загрузить историю из '{}': {}", path, e.what());
-        std::cout << "Ошибка: " << e.what() << '\n';
+        spdlog::error("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РёСЃС‚РѕСЂРёСЋ РёР· '{}': {}", path, e.what());
+        std::cout << "РћС€РёР±РєР°: " << e.what() << '\n';
     }
 }
